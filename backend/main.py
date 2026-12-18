@@ -14,6 +14,10 @@ from backend.core.logging_config import (
     configure_logging
 )
 
+from backend.api.analytics import (
+    router as analytics_router
+)
+
 
 configure_logging()
 
@@ -35,6 +39,8 @@ app = FastAPI(
 app.include_router(health_router)
 
 app.include_router(datasets_router)
+
+app.include_router(analytics_router)
 
 
 @app.get("/")
