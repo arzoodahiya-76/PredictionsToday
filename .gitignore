@@ -1,0 +1,42 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+
+# Data files
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Machine learning artifacts
+*.pkl
+*.joblib
+mlruns/
+mlartifacts/
+
+# Frontend
+node_modules/
+dist/
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
