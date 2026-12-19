@@ -1,0 +1,33 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: predictionstoday-backend
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./data/processed:/app/data/processed
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: predictionstoday-frontend
+
+    ports:
+      - "127.0.0.1:5173:5173"
+
+    environment:
+      BACKEND_URL: http://backend:8000
+
+    depends_on:
+      - backend
