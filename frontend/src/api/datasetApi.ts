@@ -4,9 +4,11 @@ import type {
   ProfileResponse,
   ValidationReport,
   OrderTrend,
+  CommerceSummary,
 } from "../types/dataset";
 
 export async function getHealth(): Promise<HealthResponse> {
+
   const response = await fetch("/api/health");
 
   if (!response.ok) {
@@ -17,6 +19,7 @@ export async function getHealth(): Promise<HealthResponse> {
 }
 
 export async function getDatasets(): Promise<DatasetList> {
+
   const response = await fetch("/api/datasets");
 
   if (!response.ok) {
@@ -29,6 +32,7 @@ export async function getDatasets(): Promise<DatasetList> {
 export async function getDatasetProfile(
   name: string
 ): Promise<ProfileResponse> {
+
   const response = await fetch(
     `/api/datasets/${encodeURIComponent(name)}/profile`
   );
@@ -40,8 +44,12 @@ export async function getDatasetProfile(
   return response.json();
 }
 
-export async function getValidationReport(): Promise<ValidationReport> {
-  const response = await fetch("/api/datasets/validate");
+export async function getValidationReport():
+  Promise<ValidationReport> {
+
+  const response = await fetch(
+    "/api/datasets/validate"
+  );
 
   if (!response.ok) {
     throw new Error("Unable to validate datasets");
@@ -50,11 +58,29 @@ export async function getValidationReport(): Promise<ValidationReport> {
   return response.json();
 }
 
-export async function getOrderTrend(): Promise<OrderTrend> {
-  const response = await fetch("/api/analytics/orders");
+export async function getOrderTrend():
+  Promise<OrderTrend> {
+
+  const response = await fetch(
+    "/api/analytics/orders"
+  );
 
   if (!response.ok) {
     throw new Error("Unable to load order analytics");
+  }
+
+  return response.json();
+}
+
+export async function getCommerceSummary():
+  Promise<CommerceSummary> {
+
+  const response = await fetch(
+    "/api/analytics/summary"
+  );
+
+  if (!response.ok) {
+    throw new Error("Unable to load commerce summary");
   }
 
   return response.json();

@@ -61,3 +61,14 @@ export interface OrderTrend {
   total_orders: number;
   monthly_orders: MonthlyOrder[];
 }
+
+export interface CommerceSummary {
+  total_orders: number;
+  delivered_orders: number;
+  unique_customers: number;
+  total_products: number;
+  total_sellers: number;
+  delivered_merchandise_value_brl: string;
+  delivered_freight_value_brl: string;
+  currency: string;
+}

@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import (
     BaseSettings,
     SettingsConfigDict
@@ -22,6 +23,16 @@ class Settings(BaseSettings):
     processed_data_dir: Path = Path(
         "data/processed"
     )
+
+    postgres_db: str = "predictionstoday_db"
+
+    postgres_user: str = "predictionstoday_user"
+
+    postgres_password: SecretStr = SecretStr("")
+
+    db_host: str = "db"
+
+    db_port: int = 5432
 
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",

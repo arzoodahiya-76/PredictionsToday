@@ -90,3 +90,42 @@ Raw datasets are not included in the Git repository.
 ## Project Status
 
 Under active development.
+## PostgreSQL and Data Engineering
+
+PredictionsToday successfully imports 1,550,922
+historical Olist records into nine PostgreSQL tables.
+
+### Technical Implementations
+
+- Relational database design with primary keys,
+  foreign keys, composite keys, constraints and indexes.
+- Chunk-based ETL processing using Pandas.
+- PostgreSQL bulk loading through Psycopg COPY.
+- SQLAlchemy connection pooling and transactions.
+- Source-to-database row-count reconciliation.
+- Database-backed REST APIs using FastAPI.
+- Advanced SQL analytics using JOINs, CTEs,
+  conditional aggregations and date functions.
+- PostgreSQL-powered React analytics dashboard.
+- Three-container Docker Compose architecture.
+- Persistent database storage using named volumes.
+
+### Database Verification
+
+All nine imported tables passed source-to-target
+row-count verification.
+
+### Docker Commands
+
+Start the application:
+
+    docker compose up -d
+
+Verify database records:
+
+    docker compose exec backend python -m pipelines.verify_database
+
+Stop the application:
+
+    docker compose down
+
