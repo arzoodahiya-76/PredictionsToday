@@ -46,3 +46,7 @@ def root():
 
         "documentation": "/docs"
     }
+
+from backend.api import predictions
+
+app.include_router(predictions.router)

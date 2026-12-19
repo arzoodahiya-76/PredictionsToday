@@ -1,3 +1,4 @@
+import DeliveryPrediction from "./pages/DeliveryPrediction";
 import {
   BrowserRouter,
   Routes,
@@ -97,19 +98,9 @@ function App() {
             />
 
             <Route
-              path="/delivery"
-              element={
-                <ModulePage
-                  title="Delivery Analytics"
-                  description="Predict delivery delays and delivery duration."
-                  techniques={[
-                    "Classification",
-                    "Logistic Regression",
-                    "Random Forest",
-                  ]}
-                />
-              }
-            />
+  path="/delivery"
+  element={<DeliveryPrediction />}
+/>
 
             <Route
               path="/satisfaction"

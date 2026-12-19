@@ -129,3 +129,59 @@ Stop the application:
 
     docker compose down
 
+
+## ML Prediction Module
+
+PredictionsToday is an end-to-end machine learning
+and e-commerce analytics platform built using historical
+Brazilian e-commerce data from the Olist dataset.
+
+### Implemented
+
+- PostgreSQL database containing 1,550,922 records
+  across nine relational tables.
+- Transactional ETL and database verification.
+- Exploratory data analysis and data visualisation.
+- Chronological training, validation and testing splits.
+- Logistic Regression, Random Forest and XGBoost.
+- Class imbalance handling and threshold optimisation.
+- Validation-based model selection.
+- SHAP sample-based feature explanations.
+- MLflow experiment tracking.
+- FastAPI prediction endpoints.
+- React TypeScript delivery prediction dashboard.
+- Docker Compose orchestration.
+
+### Prediction endpoints
+
+GET /api/ml/report
+
+POST /api/ml/predict
+
+### Train and evaluate models
+
+    docker compose exec backend python -m pipelines.delivery_features
+
+    docker compose exec backend python -m machine_learning.train_late_delivery
+
+    docker compose exec backend python -m machine_learning.compare_late_delivery
+
+    docker compose exec backend python -m machine_learning.finalize_model
+
+Restart the backend after replacing the trained model.
+
+### Limitations
+
+The delivery classifier is a historical demonstration,
+trained on eligible delivered orders. Its scores are
+not calibrated probabilities. Performance may change
+on newer data and requires further prospective validation.
+
+### Future enhancements
+
+- Sales forecasting
+- Customer segmentation
+- Customer satisfaction prediction
+- Advanced model monitoring
+- Probability calibration
+

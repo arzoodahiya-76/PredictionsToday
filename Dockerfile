@@ -11,6 +11,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend ./backend
 COPY pipelines ./pipelines
+COPY machine_learning ./machine_learning
 
 RUN mkdir -p data/raw data/processed
 
